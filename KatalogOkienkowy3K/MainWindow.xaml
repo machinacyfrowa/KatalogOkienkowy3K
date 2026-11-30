@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KatalogOkienkowy3K"
         mc:Ignorable="d"
-        Title="Katalog Okienkowy" Height="600" Width="800">
+        Title="Katalog Okienkowy" Height="600" Width="800" Closing="ZamykanieOkna">
     <!-- nowy layout w oparciu o grid -->
     <Grid Margin="10">
         <!-- trzy wiersze, w tym środkowy o dynamicznym rozmiarze -->

@@ -34,24 +34,49 @@ namespace KatalogOkienkowy3K
                 new Produkt("Dysk SSD Samsung 970 EVO Plus 1TB", 600.00, "Dyski SSD", 15)
             };
 
+            //EtykietaLiczbaProduktow.Text = produkty.Count.ToString();
+            //EtykietaWartoscMagazynu.Text = $"{Produkt.ObliczWartoscMagazynu(produkty):f2} zł";
+            //przeniesione do AktualizujStatystyki() żeby można było z niej korzystać w
+            //innych metodach klasy MainWindow
+            AktualizujStatystyki();
+        }
+        private void AktualizujStatystyki()
+        {
             EtykietaLiczbaProduktow.Text = produkty.Count.ToString();
             EtykietaWartoscMagazynu.Text = $"{Produkt.ObliczWartoscMagazynu(produkty):f2} zł";
-
-            //TextBlock dopisek = new TextBlock();
-            //dopisek.Text = "To zostało dodane bezpośrednio w kodzie C#";
-            //dopisek.FontSize = 14;
-            //stackpanel musi miec x:Name żeby to zadziałało
-            //GlownyStackPanel.Children.Add(dopisek);
         }
-
         private void ZamknijOkno(object sender, RoutedEventArgs e)
         {
             Close();
         }
-
         private void UsunProdukt(object sender, RoutedEventArgs e)
         {
-            produkty.RemoveAt(produkty.Count - 1); // Usuwa ostatni produkt z listy
+            //ZAD1. jeżeli nie ma czego usuwac to wyświetl komunikat w postaci okna modalnego
+            // z messageboximage.information i return z metody
+            if (produkty.Count > 0)
+            {
+                //ZAD2. wyswietl nazwe produktu w oknie modalnym z zapytaniem czy na pewno usunąć produkt
+                produkty.RemoveAt(produkty.Count - 1); // Usuwa ostatni produkt z listy
+                AktualizujStatystyki(); // Aktualizuje statystyki po usunięciu produktu
+            }
+            //ZAD3. przy pustej liście wyłącz przycisk "Usuń produkt" (przycisk UsunProdukt) -
+            //w tym celu ustaw właściwość IsEnabled na false
+        }
+
+        private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            // to tylko wyświetli okienko ale nie zrobi nic z informacją zwrotną
+            //MessageBox.Show("Zamknąć katalog?", "Zamykanie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            //to samo ale odbieramy wynik
+            MessageBoxResult result = MessageBox.Show("Zamknąć katalog?",
+                                                    "Zamykanie",
+                                                    MessageBoxButton.YesNo,
+                                                    MessageBoxImage.Question);
+            //jeśli kliknięto "Nie" to anulujemy zamykanie okna
+            if (result == MessageBoxResult.No)
+            {
+                e.Cancel = true; //zdarzenie zamykania okna zostaje anulowane
+            }
         }
     }
 }
