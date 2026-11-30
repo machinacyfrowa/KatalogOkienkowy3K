@@ -97,8 +97,8 @@
                            Text="0" 
                            FontSize="14"/>
             </StackPanel>
-            <Button x:Name="PrzyciskUsun" Grid.Row="0" Grid.Column="2" Content="Usuń" Margin="0 0 5 0"/>
-            <Button x:Name="PrzyciskZamknij" Grid.Row="0" Grid.Column="3" Content="Zamknij" Margin="5 0 0 0"/>
+            <Button x:Name="PrzyciskUsun" Grid.Row="0" Grid.Column="2" Content="Usuń" Margin="0 0 5 0" Click="UsunProdukt"/>
+            <Button x:Name="PrzyciskZamknij" Grid.Row="0" Grid.Column="3" Content="Zamknij" Margin="5 0 0 0" Click="ZamknijOkno"/>
         </Grid>
     </Grid>
     <!-- stary layout
