@@ -44,6 +44,7 @@ namespace KatalogOkienkowy3K
         {
             EtykietaLiczbaProduktow.Text = produkty.Count.ToString();
             EtykietaWartoscMagazynu.Text = $"{Produkt.ObliczWartoscMagazynu(produkty):f2} zł";
+            PrzyciskUsun.IsEnabled = produkty.Count > 0; // Włącza lub wyłącza przycisk "Usuń produkt" w zależności od liczby produktów
         }
         private void ZamknijOkno(object sender, RoutedEventArgs e)
         {
@@ -53,14 +54,30 @@ namespace KatalogOkienkowy3K
         {
             //ZAD1. jeżeli nie ma czego usuwac to wyświetl komunikat w postaci okna modalnego
             // z messageboximage.information i return z metody
+            if(produkty.Count == 0)
+            {
+                MessageBox.Show("Brak produktów do usunięcia.", "Informacja", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
             if (produkty.Count > 0)
             {
                 //ZAD2. wyswietl nazwe produktu w oknie modalnym z zapytaniem czy na pewno usunąć produkt
-                produkty.RemoveAt(produkty.Count - 1); // Usuwa ostatni produkt z listy
-                AktualizujStatystyki(); // Aktualizuje statystyki po usunięciu produktu
+                MessageBoxResult result = MessageBox.Show($"Czy na pewno chcesz usunąć produkt '{produkty[produkty.Count - 1].Nazwa}'?",
+                                                          "Usuwanie produktu",
+                                                          MessageBoxButton.YesNo,
+                                                          MessageBoxImage.Question);
+                if (result == MessageBoxResult.Yes)
+                {
+                    produkty.RemoveAt(produkty.Count - 1); // Usuwa ostatni produkt z listy
+                    AktualizujStatystyki(); // Aktualizuje statystyki po usunięciu produktu
+                }
             }
             //ZAD3. przy pustej liście wyłącz przycisk "Usuń produkt" (przycisk UsunProdukt) -
             //w tym celu ustaw właściwość IsEnabled na false
+            if (produkty.Count == 0)
+            {
+                PrzyciskUsun.IsEnabled = false; // Wyłącza przycisk "Usuń produkt"
+            }
         }
 
         private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
@@ -76,6 +93,18 @@ namespace KatalogOkienkowy3K
             if (result == MessageBoxResult.No)
             {
                 e.Cancel = true; //zdarzenie zamykania okna zostaje anulowane
+            }
+        }
+
+        private void NowyProduktZmianaKategorii(object sender, SelectionChangedEventArgs e)
+        {
+            //ponieważ combobox zawiera obiekty typu ComboBoxItem,
+            //a nie stringi, to trzeba pobrać właściwość Content z wybranego elementu
+            //jeżeli w combobox nic nie wybrano to SelectedItem będzie null, więc trzeba to sprawdzić
+            if (ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem wybranaPozycja)
+            {
+                string wybranaKategoria = wybranaPozycja.Content.ToString() ?? "Bez kategorii";
+                EtykietaPodglad.Text= $"Wybrano kategorię: {wybranaKategoria}";
             }
         }
     }

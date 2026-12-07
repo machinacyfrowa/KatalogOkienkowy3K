@@ -39,6 +39,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -56,7 +57,9 @@
             <!-- kategoria produktu -->
             <TextBlock Grid.Row="3" Grid.Column="0" 
                        Text="Kategoria:" VerticalAlignment="Center"/>
-            <ComboBox x:Name="ComboBoxKategoriaProduktu" Grid.Row="3" Grid.Column="1" Margin="0 10">
+            <ComboBox x:Name="ComboBoxKategoriaProduktu" 
+                      Grid.Row="3" Grid.Column="1" Margin="0 10"
+                      SelectionChanged="NowyProduktZmianaKategorii">
                 <ComboBoxItem Content="Procesory"/>
                 <ComboBoxItem Content="Karty graficzne"/>
                 <ComboBoxItem Content="Płyty główne"/>
@@ -73,6 +76,10 @@
                     <TextBlock Text="Dodaj produkt" />
                 </StackPanel>
             </Button>
+            <!-- pokazuje stan produktu który ma być dodany -->
+            <TextBlock x:Name="EtykietaPodglad" 
+                       Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" 
+                       Text="Podgląd"/>
 
         </Grid>
         <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
