@@ -175,10 +175,10 @@ namespace KatalogOkienkowy3K
         public void GenerujPodglad()
         {
             string podgladProduktu = string.Empty;
-            podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text}, ";
-            podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text}, ";
-            podgladProduktu += $"Ilość: {TextBoxIloscProduktu.Text}, ";
-            podgladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content}, ";
+            podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text},\n";
+            podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text},\n";
+            podgladProduktu += $"Ilość: {TextBoxIloscProduktu.Text},\n";
+            podgladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content},\n";
             podgladProduktu += $"Dostępność: {(CheckBoxDostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}";
             EtykietaPodglad.Text = podgladProduktu;
         }
