@@ -47,13 +47,16 @@
             </Grid.ColumnDefinitions>
             <!-- nazwa produktu -->
             <TextBlock Grid.Row="0" Grid.Column="0" Text="Nazwa produktu:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxNazwaProduktu" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxNazwaProduktu" Grid.Column="1" Margin="0 10"
+                     TextChanged="ZmianaTekstu"/>
             <!-- cena produktu -->
             <TextBlock Grid.Row="1" Grid.Column="0" Text="Cena:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxCenaProduktu" Grid.Row="1" Grid.Column="1" Margin="0 10"
+                     TextChanged="ZmianaTekstu"/>
             <!-- ilość produktu -->
             <TextBlock Grid.Row="2" Grid.Column="0" Text="Ilość:" VerticalAlignment="Center"/>
-            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0 10"/>
+            <TextBox x:Name="TextBoxIloscProduktu" Grid.Row="2" Grid.Column="1" Margin="0 10"
+                     TextChanged="ZmianaTekstu"/>
             <!-- kategoria produktu -->
             <TextBlock Grid.Row="3" Grid.Column="0" 
                        Text="Kategoria:" VerticalAlignment="Center"/>
@@ -68,7 +71,8 @@
             </ComboBox>
             <!-- dostępność produktu -->
             <CheckBox x:Name="CheckBoxDostepnoscProduktu" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0 10" 
-                      Content="Produkt dostępny" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      Content="Produkt niedostępny" HorizontalAlignment="Center" VerticalAlignment="Center"
+                      Checked="ZmianaDostepnosci" Unchecked="ZmianaDostepnosci"/>
             <Button x:Name="PrzyciskDodaj" Grid.Row="5" Grid.Column="0" Margin="0 10"
                     Grid.ColumnSpan="2">
                 <StackPanel Orientation="Horizontal">

@@ -39,6 +39,7 @@ namespace KatalogOkienkowy3K
             //przeniesione do AktualizujStatystyki() żeby można było z niej korzystać w
             //innych metodach klasy MainWindow
             AktualizujStatystyki();
+            PrzyciskDodaj.IsEnabled = false; //na początku przycisk "Dodaj produkt" jest wyłączony, bo pola są puste
         }
         private void AktualizujStatystyki()
         {
@@ -105,6 +106,68 @@ namespace KatalogOkienkowy3K
             {
                 string wybranaKategoria = wybranaPozycja.Content.ToString() ?? "Bez kategorii";
                 EtykietaPodglad.Text= $"Wybrano kategorię: {wybranaKategoria}";
+            }
+        }
+
+        private void ZmianaDostepnosci(object sender, RoutedEventArgs e)
+        {
+            if(CheckBoxDostepnoscProduktu.IsChecked == true)
+            {
+                CheckBoxDostepnoscProduktu.Content = "Produkt dostępny";
+            }
+            else
+            {
+                CheckBoxDostepnoscProduktu.Content = "Produkt niedostępny";
+            }
+        }
+
+        private void ZmianaTekstu(object sender, TextChangedEventArgs e)
+        {
+            //najpierw identyfikujemy ktore z trzech pól wysłało zdarzenie TextChanged
+            TextBox pole = (TextBox)sender;
+
+            if(pole == TextBoxNazwaProduktu)
+            {
+                //sprawdzamy czy pole nie jest puste
+                bool poprawneDane = !string.IsNullOrWhiteSpace(pole.Text);
+                //zmień kolor pola w zależności od poprawności danych
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+                
+            }
+
+            if (pole == TextBoxCenaProduktu || pole == TextBoxIloscProduktu)
+            {
+                //sprawdzamy poprawność liczbową wprowadzonych danych
+                bool poprawneDane = true;
+                //jeżeli pole jest puste to też uznajemy że dane są niepoprawne
+                if (pole.Text == "")
+                {
+                    poprawneDane = false;
+                }
+                if (double.TryParse(pole.Text, out double wynik))
+                {
+                    if (wynik < 0)
+                    {
+                        poprawneDane = false; //jeżeli pole zawiera liczbę ujemną to uznajemy że dane są niepoprawne
+                    }
+                }
+                else
+                {
+                    poprawneDane = false; //jeżeli pole nie zawiera poprawnej liczby to też uznajemy że dane są niepoprawne
+                }
+                //zmień kolor pola w zależności od poprawności danych
+                pole.Background = poprawneDane ? Brushes.White : Brushes.MistyRose;
+               
+            }
+            if(TextBoxNazwaProduktu.Background == Brushes.White &&
+               TextBoxCenaProduktu.Background == Brushes.White &&
+               TextBoxIloscProduktu.Background == Brushes.White)
+            {
+                PrzyciskDodaj.IsEnabled = true; //jeżeli wszystkie pola są poprawne to włącz przycisk "Dodaj produkt"
+            }
+            else
+            {
+                PrzyciskDodaj.IsEnabled = false; //jeżeli którekolwiek pole jest niepoprawne to wyłącz przycisk "Dodaj produkt"
             }
         }
     }
