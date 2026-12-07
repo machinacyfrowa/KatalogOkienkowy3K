@@ -105,7 +105,7 @@ namespace KatalogOkienkowy3K
             if (ComboBoxKategoriaProduktu.SelectedItem is ComboBoxItem wybranaPozycja)
             {
                 string wybranaKategoria = wybranaPozycja.Content.ToString() ?? "Bez kategorii";
-                EtykietaPodglad.Text= $"Wybrano kategorię: {wybranaKategoria}";
+                GenerujPodglad();
             }
         }
 
@@ -119,6 +119,7 @@ namespace KatalogOkienkowy3K
             {
                 CheckBoxDostepnoscProduktu.Content = "Produkt niedostępny";
             }
+            GenerujPodglad();
         }
 
         private void ZmianaTekstu(object sender, TextChangedEventArgs e)
@@ -169,6 +170,17 @@ namespace KatalogOkienkowy3K
             {
                 PrzyciskDodaj.IsEnabled = false; //jeżeli którekolwiek pole jest niepoprawne to wyłącz przycisk "Dodaj produkt"
             }
+            GenerujPodglad(); //generujemy podgląd produktu na bieżąco przy każdej zmianie w polach tekstowych
+        }
+        public void GenerujPodglad()
+        {
+            string podgladProduktu = string.Empty;
+            podgladProduktu += $"Nazwa: {TextBoxNazwaProduktu.Text}, ";
+            podgladProduktu += $"Cena: {TextBoxCenaProduktu.Text}, ";
+            podgladProduktu += $"Ilość: {TextBoxIloscProduktu.Text}, ";
+            podgladProduktu += $"Kategoria: {(ComboBoxKategoriaProduktu.SelectedItem as ComboBoxItem)?.Content}, ";
+            podgladProduktu += $"Dostępność: {(CheckBoxDostepnoscProduktu.IsChecked == true ? "Dostępny" : "Niedostępny")}";
+            EtykietaPodglad.Text = podgladProduktu;
         }
     }
 }
